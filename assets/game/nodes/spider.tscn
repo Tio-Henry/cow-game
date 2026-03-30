@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c3slypxn1sufd"]
+
+[ext_resource type="Script" uid="uid://s2camjogvp4l" path="res://assets/game/scripts/spider.gd" id="1_daftm"]
+[ext_resource type="Texture2D" uid="uid://djf0hmbypsmye" path="res://assets/game/textures/monster-spider.png" id="1_et6k8"]
+[ext_resource type="AudioStream" uid="uid://weejxi07bdha" path="res://assets/resources/sounds/spider/spider_walk.mp3" id="3_ratdg"]
+[ext_resource type="AudioStream" uid="uid://co4xpg5465xef" path="res://assets/resources/sounds/spider/spider_damage.wav" id="4_t20p5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_daftm"]
+atlas = ExtResource("1_et6k8")
+region = Rect2(0, 128, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ratdg"]
+atlas = ExtResource("1_et6k8")
+region = Rect2(80, 128, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t20p5"]
+atlas = ExtResource("1_et6k8")
+region = Rect2(160, 128, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3b5tc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_daftm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ratdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t20p5")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_et6k8"]
+radius = 14.0
+height = 56.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_daftm"]
+size = Vector2(56, 20)
+
+[node name="Spider" type="CharacterBody2D" unique_id=1085338298]
+process_mode = 1
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_daftm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506133145]
+position = Vector2(-4, -13)
+sprite_frames = SubResource("SpriteFrames_3b5tc")
+animation = &"move"
+frame_progress = 0.29381296
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051005141]
+position = Vector2(-5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_et6k8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1145943009]
+position = Vector2(-37, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=191395957]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_daftm")
+
+[node name="WalkASP" type="AudioStreamPlayer2D" parent="." unique_id=286869781]
+stream = ExtResource("3_ratdg")
+volume_db = -15.0
+
+[node name="DamageASP" type="AudioStreamPlayer2D" parent="." unique_id=1155315790]
+stream = ExtResource("4_t20p5")
+volume_db = -5.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

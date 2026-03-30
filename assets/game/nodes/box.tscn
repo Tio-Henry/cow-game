@@ -1,0 +1,388 @@
+[gd_scene format=3 uid="uid://bvirla1en14m3"]
+
+[ext_resource type="Script" uid="uid://c7knwlq28aanf" path="res://assets/game/scripts/box.gd" id="1_3susm"]
+[ext_resource type="Texture2D" uid="uid://diwuogw3dsrrw" path="res://assets/resources/box_close.png" id="1_70aj8"]
+[ext_resource type="Texture2D" uid="uid://vp0br03x0sv6" path="res://assets/resources/box.png" id="2_h2w1d"]
+[ext_resource type="FontFile" uid="uid://ddnnqwk1y5sce" path="res://assets/resources/fonts/PixelifySans-VariableFont_wght.ttf" id="3_0niog"]
+[ext_resource type="Texture2D" uid="uid://68iys2hqckb0" path="res://assets/resources/stars-Sheet.png" id="4_xlw3x"]
+[ext_resource type="AudioStream" uid="uid://bh4fbfpd8tvsm" path="res://assets/resources/music/jourinhannah-sensual-236807.mp3" id="5_irb1g"]
+
+[sub_resource type="Animation" id="Animation_irb1g"]
+resource_name = "loop"
+length = 1.5
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GUI/BlackScreen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GUI/Box:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GUI/Box:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.99, 0.99)]
+}
+
+[sub_resource type="Animation" id="Animation_xlw3x"]
+resource_name = "open"
+length = 10.0
+step = 0.1
+capture_included = true
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GUI:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GUI/BlackScreen:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 2,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GUI/Box:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 2,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GUI/Box:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 2,
+"values": [Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../AudioStreamPlayer:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_irb1g"]
+_data = {
+&"loop": SubResource("Animation_irb1g"),
+&"open": SubResource("Animation_xlw3x")
+}
+
+[sub_resource type="Animation" id="Animation_0niog"]
+resource_name = "Loop"
+length = 0.5
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GUI/PanelContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GUI/PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GUI/PanelContainer/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GUI/PanelContainer/Label:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Você aceitar se casar com Tiago?"]
+}
+
+[sub_resource type="Animation" id="Animation_l37ic"]
+resource_name = "Open"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GUI/PanelContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GUI/PanelContainer/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 6.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["Vaca Beatriz...", "Você aceitar se casar com Tiago?"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GUI/PanelContainer/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.1, 2.8, 5.000001, 6, 6.2, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GUI/PanelContainer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ot1x"]
+_data = {
+&"Loop": SubResource("Animation_0niog"),
+&"Open": SubResource("Animation_l37ic")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_l37ic"]
+font = ExtResource("3_0niog")
+font_size = 25
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3susm"]
+size = Vector2(28, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irb1g"]
+atlas = ExtResource("4_xlw3x")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0niog"]
+atlas = ExtResource("4_xlw3x")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l37ic"]
+atlas = ExtResource("4_xlw3x")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ot1x"]
+atlas = ExtResource("4_xlw3x")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6jn6"]
+atlas = ExtResource("4_xlw3x")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gbohb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irb1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0niog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l37ic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ot1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6jn6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Box" type="Area2D" unique_id=601681502]
+process_mode = 3
+scale = Vector2(2, 2)
+script = ExtResource("1_3susm")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=846493721]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=422914208]
+libraries/ = SubResource("AnimationLibrary_irb1g")
+
+[node name="AnimationPlayerDialog" type="AnimationPlayer" parent="CanvasLayer" unique_id=1740408348]
+libraries/ = SubResource("AnimationLibrary_7ot1x")
+
+[node name="GUI" type="Control" parent="CanvasLayer" unique_id=29839233]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="BlackScreen" type="ColorRect" parent="CanvasLayer/GUI" unique_id=1829755601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Box" type="TextureRect" parent="CanvasLayer/GUI" unique_id=1870380412]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(320, 180)
+texture = ExtResource("2_h2w1d")
+expand_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/GUI" unique_id=471106076]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -93.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/GUI/PanelContainer" unique_id=1375848249]
+layout_mode = 2
+text = "Vaca Beatriz..."
+label_settings = SubResource("LabelSettings_l37ic")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=505881527]
+position = Vector2(0, -7)
+texture = ExtResource("1_70aj8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760230945]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_3susm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1008411576]
+modulate = Color(1.6553911, 1.6553911, 1.6553911, 1)
+position = Vector2(-13.5, -9.000001)
+rotation = -2.0943952
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_gbohb")
+frame_progress = 0.18696648
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1896504298]
+modulate = Color(1.6553911, 1.6553911, 1.6553911, 1)
+position = Vector2(14.5, 3.4999995)
+rotation = -5.2359877
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_gbohb")
+frame_progress = 0.8817625
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=218988716]
+stream = ExtResource("5_irb1g")
+volume_db = -10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

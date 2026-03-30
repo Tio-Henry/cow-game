@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ceqxxuyw5dv8u"]
+
+[ext_resource type="Script" uid="uid://dga2xr8mnns64" path="res://assets/game/scripts/game.gd" id="1_pdf2x"]
+[ext_resource type="Texture2D" uid="uid://dfqfqbj8v35o6" path="res://assets/resources/parallax/1.png" id="3_r2xrw"]
+[ext_resource type="Texture2D" uid="uid://bk4n44tux6vf1" path="res://assets/resources/parallax/2.png" id="4_wwt1v"]
+[ext_resource type="PackedScene" uid="uid://c618r2fvxb67c" path="res://assets/game/phases/phase_1.tscn" id="5_83hap"]
+[ext_resource type="Texture2D" uid="uid://haceo7sfhkxu" path="res://assets/resources/parallax/3.png" id="5_pdf2x"]
+[ext_resource type="Texture2D" uid="uid://ctkopbilxml3" path="res://assets/resources/parallax/4.png" id="6_pg74i"]
+[ext_resource type="AudioStream" uid="uid://bdw6sdm8cvy6r" path="res://assets/resources/music/syouki_takahashi-midnight-forest-184304.mp3" id="6_wwt1v"]
+
+[node name="Game" type="Node2D" unique_id=2030738173]
+script = ExtResource("1_pdf2x")
+
+[node name="BG" type="Parallax2D" parent="." unique_id=214704818]
+scroll_offset = Vector2(0, 163)
+
+[node name="Parallax2D" type="Parallax2D" parent="BG" unique_id=2085516198]
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(1728, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Parallax2D" unique_id=76060109]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_r2xrw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="BG/Parallax2D" unique_id=1080493211]
+position = Vector2(864, 0)
+scale = Vector2(-1.5, 1.5)
+texture = ExtResource("3_r2xrw")
+
+[node name="Parallax2D2" type="Parallax2D" parent="BG" unique_id=2057018051]
+scroll_scale = Vector2(1, 0.15)
+repeat_size = Vector2(1728, 0)
+autoscroll = Vector2(5, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Parallax2D2" unique_id=626223096]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_pdf2x")
+
+[node name="Sprite2D2" type="Sprite2D" parent="BG/Parallax2D2" unique_id=2054068463]
+position = Vector2(864, 0)
+scale = Vector2(-1.5, 1.5)
+texture = ExtResource("5_pdf2x")
+
+[node name="Parallax2D3" type="Parallax2D" parent="BG" unique_id=1300947076]
+scroll_scale = Vector2(1, 0.15)
+repeat_size = Vector2(1728, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Parallax2D3" unique_id=2003994226]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_pg74i")
+
+[node name="Sprite2D2" type="Sprite2D" parent="BG/Parallax2D3" unique_id=1152342952]
+position = Vector2(864, 0)
+scale = Vector2(-1.5, 1.5)
+texture = ExtResource("6_pg74i")
+
+[node name="Parallax2D4" type="Parallax2D" parent="BG" unique_id=557345556]
+scroll_scale = Vector2(1, 0)
+scroll_offset = Vector2(0, -4)
+repeat_size = Vector2(1728, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Parallax2D4" unique_id=281585158]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_wwt1v")
+
+[node name="Sprite2D2" type="Sprite2D" parent="BG/Parallax2D4" unique_id=960728880]
+position = Vector2(864, 0)
+scale = Vector2(-1.5, 1.5)
+texture = ExtResource("4_wwt1v")
+
+[node name="Phase1" parent="." unique_id=1096663942 instance=ExtResource("5_83hap")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=815266312]
+process_mode = 1
+stream = ExtResource("6_wwt1v")
+volume_db = -15.0
+autoplay = true

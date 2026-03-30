@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://co52pt40dkyib"]
+
+[ext_resource type="Texture2D" uid="uid://bvf6hcmj1y77s" path="res://assets/game/textures/sign.png" id="1_5vuon"]
+[ext_resource type="Script" uid="uid://v814k0sdo1cf" path="res://assets/game/scripts/sign_direction.gd" id="2_271ap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sf3o"]
+size = Vector2(137.5, 221)
+
+[node name="SignDirection" type="Sprite2D" unique_id=1273183313]
+scale = Vector2(2, 2)
+texture = ExtResource("1_5vuon")
+script = ExtResource("2_271ap")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1021580974]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=796703555]
+position = Vector2(69.25, -94.5)
+shape = SubResource("RectangleShape2D_1sf3o")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

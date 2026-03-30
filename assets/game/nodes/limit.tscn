@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bbjlyrgga6n1t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxcng"]
+
+[node name="Limit" type="StaticBody2D" unique_id=378164616]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1230432029]
+position = Vector2(-100, -566)
+scale = Vector2(1, 100)
+shape = SubResource("RectangleShape2D_qxcng")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1329481222]
+position = Vector2(4010, -566)
+scale = Vector2(1, 100)
+shape = SubResource("RectangleShape2D_qxcng")

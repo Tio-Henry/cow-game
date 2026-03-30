@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c3t6k100qpf6p"]
+
+[ext_resource type="Script" uid="uid://cg4nl4ijbbili" path="res://assets/game/scripts/damage_area.gd" id="1_vypx3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iaxbg"]
+
+[node name="DamageArea" type="Area2D" unique_id=451415414]
+script = ExtResource("1_vypx3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703532896]
+shape = SubResource("RectangleShape2D_iaxbg")
+debug_color = Color(1, 0.005056376, 0.03983397, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

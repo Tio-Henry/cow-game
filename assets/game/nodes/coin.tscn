@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dbw5tekkjwhxg"]
+
+[ext_resource type="Script" uid="uid://bwlmfmclju7fk" path="res://assets/game/scripts/coin.gd" id="1_p2606"]
+[ext_resource type="Texture2D" uid="uid://dcnwbi01hip20" path="res://assets/resources/abacate.png" id="2_4fjem"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1p206"]
+size = Vector2(20, 26)
+
+[node name="Coin" type="Area2D" unique_id=957361328]
+scale = Vector2(1.5, 1.5)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_p2606")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97341409]
+shape = SubResource("RectangleShape2D_1p206")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=508540405]
+position = Vector2(5.9604645e-08, 5.9604645e-08)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_4fjem")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
